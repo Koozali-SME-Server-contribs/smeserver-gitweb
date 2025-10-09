@@ -1,0 +1,13 @@
+{
+  # Retrieve the server local IP address
+  use esmith::NetworksDB;
+
+  my $networks_db = esmith::NetworksDB->open_ro() or
+    die "Could not open the NetworksDB";
+
+  # Get server private IP address and mask for access to the local network only
+  my $network_setting = $networks_db->local_access_spec('private');
+
+  $OUT .= "# The server local IP address and mask\n";
+  $OUT .= "\$local_network_setting = \"" . $network_setting . "\"\;\n";
+}
